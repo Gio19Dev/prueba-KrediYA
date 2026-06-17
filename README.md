@@ -34,7 +34,15 @@ docker build -t app-krediya .
 # Ejecutar el contenedor en el puerto 8080
 docker run -p 8080:8080 app-krediya
 
-# Evidencias:
-A. Aplicación corriendo en Docker
-B. Acceso vía localhost
-C. Validación Terraform
+## 5. Evidencias de Funcionamiento y Validación
+
+A continuación, comparto las validaciones locales que realicé para asegurar la consistencia del proyecto:
+
+### A. Aplicación ejecutándose localmente en Docker
+Aquí se observa el contenedor corriendo en la terminal y respondiendo de manera correcta desde el navegador local:
+![Terminal Docker](Imagenes/Contenedor-APP-KrediYa.png)
+![Navegador Localhost](Imagenes/localhsot-app-KrediYA.png)
+
+### B. Validación de Sintaxis en Terraform
+Resultado del comando de validación para asegurar que el archivo de infraestructura no tiene errores de sintaxis tras inicializar el proveedor:
+![Terraform Validate](Imagenes/terraform.png)
