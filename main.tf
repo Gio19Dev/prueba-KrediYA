@@ -1,24 +1,23 @@
 provider "google" {
-  project = "proyecto-gcp-evaluacion KrediYA"
+  project = "proyecto-gcp-evaluacion"
   region  = "us-central1"
 }
 
-# 1. Guardar la imagen de Docker
+# 1. El almacén para guardar la imagen de Docker
 resource "google_artifact_registry_repository" "repo_docker" {
   location      = "us-central1"
-  repository_id = "repo-app-evaluacion"
-  description   = "Repositorio de imágenes Docker para la prueba técnica - KrediYA"
+  repository_id = "repo-app-krediya"
   format        = "DOCKER"
 }
 
-# 2. Desplegar el contenedor en cloud run
+# 2. El servicio de Cloud Run para correr la aplicación
 resource "google_cloud_run_v2_service" "servicio_app" {
-  name     = "servicio-hello-world"
+  name     = "servicio-krediya-app"
   location = "us-central1"
 
   template {
     containers {
-      image = "us-central1-docker.pkg.dev/proyecto-gcp-evaluacion/repo-app-evaluacion/mi-app:latest"
+      image = "us-central1-docker.pkg.dev/proyecto-gcp-evaluacion/repo-app-krediya/mi-app:latest"
       
       ports {
         container_port = 8080

@@ -1,0 +1,36 @@
+name: Pipeline CI/CD - KrediYA
+
+on:
+  push:
+    branches: [ "main" ] # Se ejecuta automáticamente al hacer push a main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+    # 1. Clonar el código del repositorio
+    - name: Clonar repositorio (Checkout)
+      uses: actions/checkout@v4
+
+    # 2. Validación del código (Revisión de sintaxis)
+    - name: Validar codigo de la aplicacion
+      run: |
+        echo "Ejecutando validaciones de sintaxis..."
+        node --check server.js
+
+    # 3. Construcción de la imagen Docker
+    - name: Construir Imagen Docker
+      run: |
+        docker build -t us-central1-docker.pkg.dev/proyecto-gcp-evaluacion/repo-app-evaluacion/mi-app:latest .
+
+    # 4. Publicación de la imagen (Simulación del push al registro)
+    - name: Publicar Imagen en Artifact Registry
+      run: |
+        echo "Simulando autenticación segura con GCP..."
+        echo "Ejecutando: docker push us-central1-docker.pkg.dev/proyecto-gcp-evaluacion/repo-app-evaluacion/mi-app:latest"
+
+    # 5. Despliegue de la aplicación (Simulación en Cloud Run)
+    - name: Desplegar en Google Cloud Run
+      run: |
+        echo "Actualizando el servicio en Cloud Run..."
+        echo "gcloud run deploy servicio-hello-world --image us-central1-docker.pkg.dev/proyecto-gcp-evaluacion/repo-app-evaluacion/mi-app:latest --region us-central1 --platform managed"

@@ -1,16 +1,17 @@
-# Prueba KrediYA - 17-Junio-2026 - Giovanni Martinez Ortega
-
-# 1. Imagen ligera de Node.js basada en Alpine Linux
+# 1. Imagen base ligera y segura
 FROM node:20-alpine
 
-# 2. Directorio de trabajo dentro del contenedor
+# 2. Directorio de trabajo
 WORKDIR /app
 
-# 3. Copiamos el archivo de la aplicación
-COPY server.js .
+# 3. Copiar archivo de la aplicación con los permisos correctos para el usuario no-root
+COPY --chown=node:node server.js .
 
-# 4. Puerto Google Cloud Run
+# 4. Cambiar a usuario sin privilegios para evitar brechas de seguridad
+USER node
+
+# 5. Puerto expuesto documentado
 EXPOSE 8080
 
-# 5. Iniciar la aplicación
+# 6. Comando de arranque nativo
 CMD ["node", "server.js"]
