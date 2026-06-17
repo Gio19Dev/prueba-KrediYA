@@ -33,3 +33,8 @@ docker build -t app-krediya .
 
 # Ejecutar el contenedor en el puerto 8080
 docker run -p 8080:8080 app-krediya
+
+# Evidencias:
+A. Aplicación corriendo en Docker
+B. Acceso vía localhost
+C. Validación Terraform
